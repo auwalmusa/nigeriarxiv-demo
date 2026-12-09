@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Search | NigeriaRxiv concept demonstration</title>
+<meta name="claude:search" content="A clickable concept demonstration of NigeriaRxiv, a national preprint server for Nigerian research, styled like an academic preprint server such as arXiv or bioRxiv. Visitors browse sample preprints by discipline, search, read a preprint record with citations, try the submission steps, set up alerts and view institutional reports. Green and white, following the Nigerian Design System.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/data.js" defer></script>
+<script src="assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to main content</a>
+<div class="strip"><div class="wrap">Concept demonstration for consultation. Not a live service. All records are samples.</div></div>
+<header class="site-header">
+<div class="wrap header-row">
+<a class="wordmark" href="index.html"><span class="wm">Nigeria<span class="rxiv">Rxiv</span></span><span class="tagline">The preprint server for Nigerian research</span></a>
+<form class="searchform" role="search" action="search.html" method="get">
+<label for="hq" class="vh">Search NigeriaRxiv</label>
+<input id="hq" name="q" type="search" placeholder="Title, author, keyword or DOI">
+<button type="submit" class="btn">Search</button>
+<a href="search.html#advanced" class="adv">Advanced search</a>
+</form>
+</div>
+</header>
+<nav class="sitenav" aria-label="Main"><div class="wrap navrow"><a href="index.html">Home</a><a href="disciplines.html">Browse by discipline</a><a href="submit.html">Submit</a><a href="about.html">About</a><a href="policies.html">Policies</a><a href="reports.html">For institutions and funders</a><a href="alerts.html">Alerts</a></div></nav>
+<div id="content" class="wrap content">
+<main class="main">
+<h1>Search</h1>
+<form id="advanced" class="panel-form" action="search.html" method="get">
+<h2 class="box-title">Advanced search</h2>
+<div class="grid">
+<label class="field">Keywords, title or DOI<input class="control" name="q" type="search"></label>
+<label class="field">Author<input class="control" name="author"></label>
+<label class="field">Institution<input class="control" name="institution"></label>
+<label class="field">Discipline<select class="control" name="discipline"><option value="">All disciplines</option><option value="Administration and Management">Administration and Management</option><option value="Agriculture">Agriculture</option><option value="Allied Health Sciences">Allied Health Sciences</option><option value="Architecture">Architecture</option><option value="Arts">Arts</option><option value="Basic Medical Sciences">Basic Medical Sciences</option><option value="Communication and Media Studies">Communication and Media Studies</option><option value="Computing">Computing</option><option value="Education">Education</option><option value="Engineering and Technology">Engineering and Technology</option><option value="Environmental Sciences">Environmental Sciences</option><option value="Law">Law</option><option value="Medicine and Dentistry">Medicine and Dentistry</option><option value="Pharmacy and Pharmaceutical Sciences">Pharmacy and Pharmaceutical Sciences</option><option value="Sciences">Sciences</option><option value="Social Sciences">Social Sciences</option><option value="Veterinary Medicine">Veterinary Medicine</option></select></label>
+<label class="field">Article type<select class="control" name="type"><option value="">All types</option><option>Research article</option><option>Review</option><option>Methods</option><option>Data note</option></select></label>
+<label class="field">Funder<select class="control" name="funder"><option value="">All funders</option><option value="TETFund">TETFund</option></select></label>
+</div>
+<div class="actions"><button type="submit" class="btn">Search</button><a class="btn btn-neutral" href="search.html">Clear</a></div>
+</form>
+<section aria-labelledby="results-heading">
+<h2 id="results-heading">Results</h2>
+<p id="result-count" class="muted" aria-live="polite"></p>
+<ul id="results" class="results"></ul>
+<p class="small muted">This demonstration searches the five sample records. The live service searches every posted preprint.</p>
+</section>
+</main>
+</div>
+<footer class="site-footer">
+<div class="wrap footer-grid">
+<div><strong class="footer-brand">NigeriaRxiv</strong>The preprint server for Nigerian research</div>
+<div><strong>Authors</strong><a href="submit.html">Submission guide</a><a href="policies.html">Policies</a><a href="about.html#faq">Frequently asked questions</a></div>
+<div><strong>Institutions</strong><a href="reports.html">Institutional and funder reports</a><a href="about.html#oai">OAI-PMH and API</a></div>
+<div><strong>About</strong><a href="about.html#governance">Governance</a><a href="about.html#governance">Advisory board</a><span>Contact: [email address]</span></div>
+</div>
+<div class="wrap footer-note">Concept prepared by Auwal Muhammad Musa, CChem MRSC, December 2026, for consultation. Agency names indicate proposed partners, not endorsement. Built on Open Preprint Systems (Public Knowledge Project). Colours and type follow the Nigerian Design System.</div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><p id="toast-text"></p><button type="button" class="toast-close" aria-label="Close message">Close</button></div>
+</body>
+</html>

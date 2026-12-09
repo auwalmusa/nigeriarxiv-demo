@@ -43,7 +43,7 @@
     return '<li class="result"><a class="result-title" href="preprint-' + p.id + '.html">' + esc(p.title) + '</a>' +
       '<span class="authors">' + esc(p.authors.join(', ')) + '</span>' +
       '<span class="meta">' + esc(p.institution) + ' · <a href="discipline-' + p.disciplineSlug + '.html">' + esc(p.discipline) +
-      '</a> · doi: ' + esc(p.doi) + ' · Posted [date]</span></li>';
+      '</a>' + (p.also.length ? ' (also ' + p.also.map(function (a) { return esc(a); }).join(', ') + ')' : '') + ' · doi: ' + esc(p.doi) + ' · Posted [date]</span></li>';
   }
 
   /* Search forms navigate in script (works inside sandboxed previews too) */
@@ -132,11 +132,11 @@
       return needle.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return h.indexOf(w) !== -1; });
     }
     var hits = DATA.filter(function (p) {
-      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.keywords, p.areas).join(' ');
+      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.keywords, p.areas, p.also).join(' ');
       return (!q.get('q') || has(text, q.get('q'))) &&
         (!q.get('author') || has(p.authors.join(' '), q.get('author'))) &&
         (!q.get('institution') || has(p.institutions.join(' '), q.get('institution'))) &&
-        (!q.get('discipline') || p.discipline === q.get('discipline')) &&
+        (!q.get('discipline') || p.discipline === q.get('discipline') || p.also.indexOf(q.get('discipline')) !== -1) &&
         (!q.get('type') || p.type === q.get('type')) &&
         (!q.get('funder') || p.funder === q.get('funder'));
     });
@@ -197,7 +197,7 @@
         return esc(name) + (roles.length ? ' (' + esc(roles.join(', ')) + ')' : '');
       });
       var rows = [
-        ['Discipline', (val('#f-discipline') || '[not chosen]') + (val('#f-area') ? ' › ' + val('#f-area') : '')],
+        ['Discipline', (val('#f-discipline') || '[not chosen]') + (val('#f-area') ? ' › ' + val('#f-area') : '') + (val('#f-also') ? '; also listed under ' + val('#f-also') : '')],
         ['Article type', val('#f-type')], ['Licence', val('#f-licence')],
         ['Funding', (val('#f-funder') || 'None declared') + (val('#f-grant') ? ', grant ' + val('#f-grant') : '')],
         ['Journal status', val('#f-journal-status') + (val('#f-journal') ? ': ' + val('#f-journal') : '')],
@@ -246,7 +246,7 @@
       var recs = DATA.filter(function (p) { return !funder || p.funder === funder; });
       var keys = {};
       recs.forEach(function (p) {
-        var ks = group === 'institution' ? p.institutions : group === 'funder' ? [p.funder || 'No funder declared'] : [p.discipline];
+        var ks = group === 'institution' ? p.institutions : group === 'funder' ? [p.funder || 'No funder declared'] : [p.discipline].concat(p.also);
         ks.forEach(function (k) { (keys[k] = keys[k] || []).push(p); });
       });
       function line(label, list) {

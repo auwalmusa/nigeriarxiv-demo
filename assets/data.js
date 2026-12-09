@@ -1,5 +1,42 @@
 window.NRX = [
  {
+  "id": 6,
+  "title": "Deep learning detection of cassava leaf diseases from smartphone images collected on smallholder farms",
+  "doi": "10.XXXXX/nrx.2027.0043",
+  "type": "Research article",
+  "discipline": "Computing",
+  "disciplineSlug": "computing",
+  "area": "Artificial Intelligence and Machine Learning",
+  "also": [
+   "Agriculture"
+  ],
+  "areas": [
+   "Artificial Intelligence and Machine Learning",
+   "Computer Vision",
+   "Crop Protection"
+  ],
+  "institution": "[University B]",
+  "institutions": [
+   "[University B]",
+   "[University A]"
+  ],
+  "authors": [
+   "[Author 1]",
+   "[Author 2]",
+   "[Author 3]"
+  ],
+  "abstract": "We train and evaluate convolutional neural network models that classify cassava leaf images as healthy or affected by [diseases]. The dataset comprises [n] smartphone images collected on smallholder farms in [states] and labelled by plant pathologists. We compare [models] for accuracy and for speed on low-cost Android phones working without an internet connection, and release the labelled dataset and trained models. The results are preliminary and are shared to invite comment from plant pathologists and agricultural extension services before journal submission.",
+  "keywords": [
+   "deep learning",
+   "computer vision",
+   "cassava",
+   "plant disease",
+   "edge AI",
+   "Nigeria"
+  ],
+  "funder": "TETFund"
+ },
+ {
   "id": 1,
   "title": "Lithium-bearing pegmatites of north-west Nigeria as feedstock for LFP cathode materials: a preliminary assessment",
   "doi": "10.XXXXX/nrx.2027.0042",
@@ -7,6 +44,7 @@ window.NRX = [
   "discipline": "Sciences",
   "disciplineSlug": "sciences",
   "area": "Earth Sciences",
+  "also": [],
   "areas": [
    "Earth Sciences",
    "Materials Science",
@@ -41,6 +79,7 @@ window.NRX = [
   "discipline": "Sciences",
   "disciplineSlug": "sciences",
   "area": "Analytical Chemistry",
+  "also": [],
   "areas": [
    "Analytical Chemistry",
    "Food Safety",
@@ -73,6 +112,7 @@ window.NRX = [
   "discipline": "Engineering and Technology",
   "disciplineSlug": "engineering-and-technology",
   "area": "Electrical and Electronic Engineering",
+  "also": [],
   "areas": [
    "Electrical and Electronic Engineering",
    "Energy Access",
@@ -106,6 +146,7 @@ window.NRX = [
   "discipline": "Medicine and Dentistry",
   "disciplineSlug": "medicine-and-dentistry",
   "area": "Medical Microbiology",
+  "also": [],
   "areas": [
    "Medical Microbiology",
    "Antimicrobial Resistance",
@@ -139,6 +180,7 @@ window.NRX = [
   "discipline": "Education",
   "disciplineSlug": "education",
   "area": "Educational Management",
+  "also": [],
   "areas": [
    "Educational Management",
    "Primary Education",

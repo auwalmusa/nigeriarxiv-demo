@@ -76,6 +76,16 @@ main section{display:flex;flex-direction:column;gap:.75rem}
 .success{border:1px solid var(--primary);background:var(--subtle);padding:1.25rem;display:flex;flex-direction:column;gap:.75rem}
 .empty{color:var(--text-2);border:1px dashed var(--border);padding:1rem}
 
+/* Purpose, challenges, collaboration */
+.lead{font-size:1.125rem;line-height:1.75rem;color:var(--text)}
+.badge{align-self:flex-start;font-size:.75rem;line-height:1rem;font-weight:600;color:var(--primary);border:1px solid var(--primary);border-radius:2px;padding:1px 6px;margin-top:2px}
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(16rem,1fr));gap:1rem}
+.card{border:1px solid var(--border);padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.card-title{font-weight:600;line-height:1.5rem;text-decoration:none}
+.card-title:hover{text-decoration:underline}
+.plain{background:var(--muted-bg);border:1px solid var(--border);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.collab{border:1px solid var(--primary);background:var(--subtle);padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.5rem}
+
 /* Lists */
 .results{list-style:none;margin:0;padding:0}
 .result{padding:1rem 0;border-bottom:1px solid var(--divider);display:flex;flex-direction:column;gap:.25rem}

@@ -10,6 +10,10 @@ window.NRX = [
   "also": [
    "Agriculture"
   ],
+  "challenges": [
+   "food-security-and-agriculture"
+  ],
+  "collab": true,
   "areas": [
    "Artificial Intelligence and Machine Learning",
    "Computer Vision",
@@ -45,6 +49,11 @@ window.NRX = [
   "disciplineSlug": "sciences",
   "area": "Earth Sciences",
   "also": [],
+  "challenges": [
+   "electricity-and-energy",
+   "jobs-enterprise-and-the-economy"
+  ],
+  "collab": true,
   "areas": [
    "Earth Sciences",
    "Materials Science",
@@ -80,6 +89,10 @@ window.NRX = [
   "disciplineSlug": "sciences",
   "area": "Analytical Chemistry",
   "also": [],
+  "challenges": [
+   "food-security-and-agriculture"
+  ],
+  "collab": false,
   "areas": [
    "Analytical Chemistry",
    "Food Safety",
@@ -113,6 +126,11 @@ window.NRX = [
   "disciplineSlug": "engineering-and-technology",
   "area": "Electrical and Electronic Engineering",
   "also": [],
+  "challenges": [
+   "electricity-and-energy",
+   "maternal-and-child-health"
+  ],
+  "collab": true,
   "areas": [
    "Electrical and Electronic Engineering",
    "Energy Access",
@@ -147,6 +165,10 @@ window.NRX = [
   "disciplineSlug": "medicine-and-dentistry",
   "area": "Medical Microbiology",
   "also": [],
+  "challenges": [
+   "infectious-disease-and-amr"
+  ],
+  "collab": false,
   "areas": [
    "Medical Microbiology",
    "Antimicrobial Resistance",
@@ -181,6 +203,10 @@ window.NRX = [
   "disciplineSlug": "education",
   "area": "Educational Management",
   "also": [],
+  "challenges": [
+   "learning-and-out-of-school-children"
+  ],
+  "collab": false,
   "areas": [
    "Educational Management",
    "Primary Education",
@@ -206,3 +232,4 @@ window.NRX = [
   "funder": "TETFund"
  }
 ];
+window.NRX_CHALLENGES = {"electricity-and-energy": "Electricity and energy", "food-security-and-agriculture": "Food security and agriculture", "infectious-disease-and-amr": "Malaria, infectious disease and antimicrobial resistance", "maternal-and-child-health": "Maternal, newborn and child health", "water-and-sanitation": "Water and sanitation", "climate-flooding-and-desertification": "Climate, flooding and desertification", "niger-delta-environment": "Oil pollution and the Niger Delta environment", "learning-and-out-of-school-children": "Learning outcomes and out-of-school children", "jobs-enterprise-and-the-economy": "Jobs, enterprise and the economy", "security-and-peacebuilding": "Security and peacebuilding"};

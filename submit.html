@@ -25,7 +25,7 @@
 </form>
 </div>
 </header>
-<nav class="sitenav" aria-label="Main"><div class="wrap navrow"><a href="index.html">Home</a><a href="disciplines.html">Browse by discipline</a><a href="submit.html" aria-current="page">Submit</a><a href="about.html">About</a><a href="policies.html">Policies</a><a href="reports.html">For institutions and funders</a><a href="alerts.html">Alerts</a></div></nav>
+<nav class="sitenav" aria-label="Main"><div class="wrap navrow"><a href="index.html">Home</a><a href="disciplines.html">Browse by discipline</a><a href="challenges.html">Browse by challenge</a><a href="submit.html" aria-current="page">Submit</a><a href="about.html">About</a><a href="policies.html">Policies</a><a href="reports.html">For institutions and funders</a><a href="alerts.html">Alerts</a></div></nav>
 <div id="content" class="wrap content">
 <div class="signed-in small muted">Signed in as [Author name] · ORCID [iD]</div>
 <h1>Submit a manuscript</h1>
@@ -41,9 +41,12 @@
 <label class="field">Subject area<input class="control" id="f-area" list="area-list" placeholder="For example, Artificial Intelligence and Machine Learning"></label>
 <datalist id="area-list"><option value="Analytical Chemistry"><option value="Antimicrobial Resistance"><option value="Artificial Intelligence and Machine Learning"><option value="Computer Science"><option value="Computer Vision"><option value="Crop Protection"><option value="Cybersecurity"><option value="Data Science"><option value="Earth Sciences"><option value="Education Policy"><option value="Educational Management"><option value="Electrical and Electronic Engineering"><option value="Energy Access"><option value="Energy Storage"><option value="Food Safety"><option value="Health Facilities"><option value="Infectious Diseases"><option value="Information Systems"><option value="Information Technology"><option value="Information and Communication Technology"><option value="Materials Science"><option value="Medical Microbiology"><option value="Primary Education"><option value="Sensors"><option value="Software Engineering"></datalist>
 <label class="field">Also list under (optional)<select class="control" id="f-also"><option value="">No second discipline</option><option>Administration and Management</option><option>Agriculture</option><option>Allied Health Sciences</option><option>Architecture</option><option>Arts</option><option>Basic Medical Sciences</option><option>Communication and Media Studies</option><option>Computing</option><option>Education</option><option>Engineering and Technology</option><option>Environmental Sciences</option><option>Law</option><option>Medicine and Dentistry</option><option>Pharmacy and Pharmaceutical Sciences</option><option>Sciences</option><option>Social Sciences</option><option>Veterinary Medicine</option></select></label>
-<label class="field">Article type<select class="control" id="f-type"><option>Research article</option><option>Review</option><option>Methods</option><option>Data note</option></select></label>
+<label class="field">Article type<select class="control" id="f-type"><option>Research article</option><option>Review</option><option>Methods</option><option>Data note</option><option>Replication study</option><option>Null or negative results</option></select></label>
 <label class="field">Licence<select class="control" id="f-licence"><option>CC BY 4.0 (recommended)</option><option>CC BY-NC 4.0</option><option>CC BY-NC-ND 4.0</option></select></label>
 </div></fieldset>
+<fieldset class="fieldset"><legend>Nigeria's challenges addressed (optional, up to three)</legend>
+<p class="small muted">Linking your preprint to a national challenge puts it on that challenge's page, next to related work from other disciplines.</p>
+<div class="checks-grid"><label class="check"><input type="checkbox" name="challenge" value="electricity-and-energy"> Electricity and energy</label><label class="check"><input type="checkbox" name="challenge" value="food-security-and-agriculture"> Food security and agriculture</label><label class="check"><input type="checkbox" name="challenge" value="infectious-disease-and-amr"> Malaria, infectious disease and antimicrobial resistance</label><label class="check"><input type="checkbox" name="challenge" value="maternal-and-child-health"> Maternal, newborn and child health</label><label class="check"><input type="checkbox" name="challenge" value="water-and-sanitation"> Water and sanitation</label><label class="check"><input type="checkbox" name="challenge" value="climate-flooding-and-desertification"> Climate, flooding and desertification</label><label class="check"><input type="checkbox" name="challenge" value="niger-delta-environment"> Oil pollution and the Niger Delta environment</label><label class="check"><input type="checkbox" name="challenge" value="learning-and-out-of-school-children"> Learning outcomes and out-of-school children</label><label class="check"><input type="checkbox" name="challenge" value="jobs-enterprise-and-the-economy"> Jobs, enterprise and the economy</label><label class="check"><input type="checkbox" name="challenge" value="security-and-peacebuilding"> Security and peacebuilding</label></div></fieldset>
 <fieldset class="fieldset"><legend>Funding and journal status</legend>
 <div class="grid">
 <label class="field">Funder (Crossref Funder Registry)<input class="control" id="f-funder" value="Tertiary Education Trust Fund (TETFund)"></label>
@@ -66,6 +69,18 @@
 <label class="field">Title<input class="control" id="f-title"></label>
 <label class="field">Abstract<textarea class="control" id="f-abstract" rows="7"></textarea></label>
 <label class="field">Keywords (separate with semicolons)<input class="control" id="f-keywords"></label>
+<label class="field">Summary for non-specialists (up to 100 words)<textarea class="control" id="f-plain" rows="4" placeholder="Explain what you found and why it matters, without jargon, for a reader in a ministry, a company or a community."></textarea></label>
+</fieldset>
+<fieldset class="fieldset"><legend>Data, code and analysis</legend>
+<div class="grid">
+<label class="field">Data availability<input class="control" id="f-data" placeholder="For example, Zenodo, doi: ..."></label>
+<label class="field">Code availability<input class="control" id="f-code" placeholder="For example, GitHub link, or Not applicable"></label>
+<label class="field">Analysis (optional)<select class="control" id="f-analysis"><option value="">Not stated</option><option>Confirmatory</option><option>Exploratory</option><option>Both</option><option>Not applicable</option></select></label>
+<label class="field">Pre-registration link (optional)<input class="control" id="f-prereg" placeholder="https://"></label>
+</div></fieldset>
+<fieldset class="fieldset"><legend>Collaboration</legend>
+<label class="check"><input type="checkbox" id="f-collab"> We are open to collaboration on this work</label>
+<label class="field">What are you looking for? (optional)<input class="control" id="f-seeking" placeholder="For example, field sites, data, laboratory partners, policy contacts"></label>
 </fieldset>
 </section>
 <section class="wstep" data-step="4" hidden>

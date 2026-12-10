@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   var DATA = window.NRX || [];
+  var CHAL = window.NRX_CHALLENGES || {};
 
   function $(sel, root) { return (root || document).querySelector(sel); }
   function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
@@ -40,7 +41,7 @@
 
   /* Shared result markup */
   function resultItem(p) {
-    return '<li class="result"><a class="result-title" href="preprint-' + p.id + '.html">' + esc(p.title) + '</a>' +
+    return '<li class="result"><a class="result-title" href="preprint-' + p.id + '.html">' + esc(p.title) + '</a>' + (p.collab ? '<span class="badge">Open to collaboration</span>' : '') +
       '<span class="authors">' + esc(p.authors.join(', ')) + '</span>' +
       '<span class="meta">' + esc(p.institution) + ' · <a href="discipline-' + p.disciplineSlug + '.html">' + esc(p.discipline) +
       '</a>' + (p.also.length ? ' (also ' + p.also.map(function (a) { return esc(a); }).join(', ') + ')' : '') + ' · doi: ' + esc(p.doi) + ' · Posted [date]</span></li>';
@@ -51,7 +52,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       var qs = new URLSearchParams();
-      $$('input[name], select[name]', f).forEach(function (el) { if (el.value.trim()) qs.set(el.name, el.value.trim()); });
+      $$('input[name], select[name]', f).forEach(function (el) { if ((el.type === 'checkbox' || el.type === 'radio') && !el.checked) return; if (el.value.trim()) qs.set(el.name, el.value.trim()); });
       var s = qs.toString();
       window.location.href = 'search.html' + (s ? '?' + s : '');
     });
@@ -123,24 +124,27 @@
   if (results) {
     var q = params();
     var form = $('#advanced');
-    ['q', 'author', 'institution', 'discipline', 'type', 'funder'].forEach(function (k) {
+    ['q', 'author', 'institution', 'discipline', 'type', 'funder', 'challenge'].forEach(function (k) {
       var el = form.elements[k];
       if (el && q.get(k)) el.value = q.get(k);
     });
+    if (q.get('collab') && form.elements.collab) form.elements.collab.checked = true;
     function has(hay, needle) {
       var h = hay.toLowerCase();
       return needle.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return h.indexOf(w) !== -1; });
     }
     var hits = DATA.filter(function (p) {
-      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.keywords, p.areas, p.also).join(' ');
+      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.keywords, p.areas, p.also, p.challenges.map(function (c) { return CHAL[c] || ''; })).join(' ');
       return (!q.get('q') || has(text, q.get('q'))) &&
         (!q.get('author') || has(p.authors.join(' '), q.get('author'))) &&
         (!q.get('institution') || has(p.institutions.join(' '), q.get('institution'))) &&
         (!q.get('discipline') || p.discipline === q.get('discipline') || p.also.indexOf(q.get('discipline')) !== -1) &&
         (!q.get('type') || p.type === q.get('type')) &&
-        (!q.get('funder') || p.funder === q.get('funder'));
+        (!q.get('funder') || p.funder === q.get('funder')) &&
+        (!q.get('challenge') || p.challenges.indexOf(q.get('challenge')) !== -1) &&
+        (!q.get('collab') || p.collab);
     });
-    var searched = ['q', 'author', 'institution', 'discipline', 'type', 'funder'].some(function (k) { return q.get(k); });
+    var searched = ['q', 'author', 'institution', 'discipline', 'type', 'funder', 'challenge', 'collab'].some(function (k) { return q.get(k); });
     $('#result-count').textContent = !searched ? 'All ' + hits.length + ' sample preprints, newest first.' :
       hits.length === 0 ? 'No results. Try fewer words, or clear the filters.' :
       hits.length + (hits.length === 1 ? ' result' : ' results');
@@ -152,16 +156,18 @@
   if (af) {
     var d = params().get('d');
     if (d) $$('input[name="d"]', af).forEach(function (c) { if (c.value === d) c.checked = true; });
+    var ch = params().get('c');
+    if (ch) $$('input[name="c"]', af).forEach(function (c) { if (c.value === ch) c.checked = true; });
     af.addEventListener('submit', function (e) {
       e.preventDefault();
       var err = $('#alerts-error');
       var email = $('#alert-email').value.trim();
-      var picked = $$('input[name="d"]:checked', af).length;
+      var picked = $$('input[name="d"]:checked, input[name="c"]:checked', af).length;
       var msg = !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? 'Enter an email address, like name@example.com.' :
-        picked === 0 ? 'Choose at least one discipline.' : '';
+        picked === 0 ? 'Choose at least one challenge or discipline.' : '';
       err.textContent = msg; err.hidden = !msg;
       if (msg) return;
-      af.innerHTML = '<div class="success" role="status"><h2 class="box-title">Alerts set up for ' + picked + ' discipline' + (picked === 1 ? '' : 's') +
+      af.innerHTML = '<div class="success" role="status"><h2 class="box-title">Alerts set up for ' + picked + ' topic' + (picked === 1 ? '' : 's') +
         '</h2><p>In the live service you would now receive an email asking you to confirm your alerts.</p>' +
         '<p><strong>This is a concept demonstration: no email address was stored or sent.</strong></p></div>';
     });
@@ -173,6 +179,8 @@
     var step = 1, reached = 1;
     var labels = { 1: 'Continue to upload', 2: 'Continue to metadata', 3: 'Continue to contributors', 4: 'Review submission', 5: 'Submit for screening' };
     var next = $('#w-next'), back = $('#w-back'), werr = $('#wizard-error');
+    var pre = params().get('challenge');
+    if (pre) $$('input[name="challenge"]').forEach(function (c) { if (c.value === pre) c.checked = true; });
     function val(sel) { var el = $(sel); return el && el.value.trim(); }
     function go(n) {
       step = n; reached = Math.max(reached, n);
@@ -204,7 +212,13 @@
         ['Manuscript', file ? file.name : 'No file chosen'],
         ['Title', val('#f-title') || '[not entered]'],
         ['Abstract', (val('#f-abstract') || '[not entered]').slice(0, 400)],
-        ['Keywords', val('#f-keywords') || '[not entered]']
+        ['Keywords', val('#f-keywords') || '[not entered]'],
+        ["Nigeria's challenges", $$('input[name="challenge"]:checked').map(function (c) { return CHAL[c.value]; }).join('; ') || 'None linked'],
+        ['Summary for non-specialists', val('#f-plain') || '[not entered]'],
+        ['Data availability', val('#f-data') || '[not entered]'],
+        ['Code availability', val('#f-code') || '[not entered]'],
+        ['Analysis', (val('#f-analysis') || 'Not stated') + (val('#f-prereg') ? ', pre-registered: ' + val('#f-prereg') : '')],
+        ['Collaboration', $('#f-collab').checked ? 'Open to collaboration' + (val('#f-seeking') ? ': ' + val('#f-seeking') : '') : 'Not requested']
       ];
       $('#review').innerHTML = rows.map(function (r) { return '<div><dt>' + r[0] + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') +
         '<div><dt>Contributors</dt><dd>' + people.join('<br>') + '</dd></div>';
@@ -212,6 +226,12 @@
     next.addEventListener('click', function () {
       if (step === 1) {
         var unticked = $$('input[name="decl"]').filter(function (c) { return !c.checked; }).length;
+        var nch = $$('input[name="challenge"]:checked').length;
+        if (!unticked && nch > 3) {
+          werr.textContent = 'Choose up to three challenges. ' + nch + ' are ticked.';
+          werr.hidden = false; werr.scrollIntoView({ block: 'center' });
+          return;
+        }
         if (unticked) {
           werr.textContent = 'Tick all five declarations to continue. ' + unticked + ' still to tick.';
           werr.hidden = false; werr.focus && werr.scrollIntoView({ block: 'center' });
@@ -239,14 +259,14 @@
   /* Reports */
   var rtable = $('#r-table');
   if (rtable) {
-    var NAMES = { institution: 'Institution', funder: 'Funder', discipline: 'Discipline' };
+    var NAMES = { institution: 'Institution', funder: 'Funder', discipline: 'Discipline', challenge: 'Challenge' };
     var lastRows = [];
     function build() {
       var group = $('#r-group').value, funder = $('#r-funder').value;
       var recs = DATA.filter(function (p) { return !funder || p.funder === funder; });
       var keys = {};
       recs.forEach(function (p) {
-        var ks = group === 'institution' ? p.institutions : group === 'funder' ? [p.funder || 'No funder declared'] : [p.discipline].concat(p.also);
+        var ks = group === 'institution' ? p.institutions : group === 'funder' ? [p.funder || 'No funder declared'] : group === 'challenge' ? (p.challenges.length ? p.challenges.map(function (c) { return CHAL[c]; }) : ['No challenge linked']) : [p.discipline].concat(p.also);
         ks.forEach(function (k) { (keys[k] = keys[k] || []).push(p); });
       });
       function line(label, list) {
@@ -254,7 +274,7 @@
           list.filter(function (p) { return p.funder === 'TETFund'; }).length, 0, 'n/a'];
       }
       lastRows = Object.keys(keys).sort().map(function (k) { return line(k, keys[k]); });
-      var total = line('All ' + (group === 'institution' ? 'institutions' : group === 'funder' ? 'funders' : 'disciplines'), recs);
+      var total = line('All ' + (group === 'institution' ? 'institutions' : group === 'funder' ? 'funders' : group === 'challenge' ? 'challenges' : 'disciplines'), recs);
       var head = [NAMES[group], 'Preprints posted', 'With funder declared', 'TETFund-funded', 'Later published in a journal', 'Median days to journal publication'];
       rtable.innerHTML = '<thead><tr>' + head.map(function (h, i) { return '<th scope="col"' + (i ? ' class="num"' : '') + '>' + h + '</th>'; }).join('') + '</tr></thead><tbody>' +
         lastRows.concat([total]).map(function (r, idx) {

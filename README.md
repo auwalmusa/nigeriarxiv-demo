@@ -1,6 +1,6 @@
 # NigeriaRxiv concept demonstration
 
-A clickable demonstration of NigeriaRxiv, a proposed national preprint server for Nigerian research.
+A clickable demonstration of NigeriaRxiv, a proposed national preprint server for Nigerian research. Its purpose is to make Nigerian research easy to find, connect the people doing it, and help solve Nigeria's problems: find, connect, solve.
 
 - This is a concept for consultation, not a live service.
 - All records are samples. Text in square brackets is a placeholder.

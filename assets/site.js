@@ -130,11 +130,13 @@
     });
     if (q.get('collab') && form.elements.collab) form.elements.collab.checked = true;
     function has(hay, needle) {
-      var h = hay.toLowerCase();
-      return needle.toLowerCase().split(/\s+/).filter(Boolean).every(function (w) { return h.indexOf(w) !== -1; });
+      var h = hay.toLowerCase(), words = h.split(/[^a-z0-9]+/);
+      return needle.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).every(function (w) {
+        return w.length <= 2 ? words.indexOf(w) !== -1 : h.indexOf(w) !== -1;
+      });
     }
     var hits = DATA.filter(function (p) {
-      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.keywords, p.areas, p.also, p.challenges.map(function (c) { return CHAL[c] || ''; })).join(' ');
+      var text = [p.title, p.abstract, p.doi, p.area, p.discipline].concat(p.authors, p.institutions, p.keywords, p.areas, p.also, p.challenges.map(function (c) { return CHAL[c] || ''; })).join(' ');
       return (!q.get('q') || has(text, q.get('q'))) &&
         (!q.get('author') || has(p.authors.join(' '), q.get('author'))) &&
         (!q.get('institution') || has(p.institutions.join(' '), q.get('institution'))) &&
